@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Number to Words</title>
+</head>
+<body>
+
+<center>
+
+<h2>Number to Words Converter</h2>
+
+Enter a number (0 to 999):
+<input type="text" id="num" maxlength="3">
+<br><br>
+
+<button onclick="showWords()">Convert</button>
+
+<p id="result"></p>
+
+</center>
+
+<script>
+function showWords()
+{
+    var n = document.getElementById("num").value;
+
+    if(n == "" || n < 0 || n > 999 || isNaN(n))
+    {
+        document.getElementById("result").innerHTML = "Invalid input";
+        return;
+    }
+
+    n = parseInt(n);
+
+    var ones = ["","One","Two","Three","Four","Five","Six","Seven","Eight","Nine"];
+    var teens = ["Ten","Eleven","Twelve","Thirteen","Fourteen","Fifteen","Sixteen","Seventeen","Eighteen","Nineteen"];
+    var tens = ["","","Twenty","Thirty","Forty","Fifty","Sixty","Seventy","Eighty","Ninety"];
+
+    var word = "";
+
+    if(n == 0)
+    {
+        word = "Zero";
+    }
+    else
+    {
+        if(Math.floor(n/100) > 0)
+        {
+            word = ones[Math.floor(n/100)] + " Hundred ";
+            n = n % 100;
+        }
+
+        if(n >= 10 && n <= 19)
+        {
+            word = word + teens[n-10];
+        }
+        else
+        {
+            word = word + tens[Math.floor(n/10)];
+            if(n % 10 > 0)
+            {
+                word = word + " " + ones[n%10];
+            }
+        }
+    }
+
+    document.getElementById("result").innerHTML = word;
+}
+</script>
+
+</body>
+</html>
+
